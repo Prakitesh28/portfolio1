@@ -1,0 +1,195 @@
+{
+  "issueNumber": "ISSUE 01",
+  "issueDateLabel": "DEC 2026",
+  "mastheadKicker": "THE OFFICIAL PRAKITESH BAKSHI PORTFOLIO · ISSUE 01 · 2026",
+  "coverHeadline": "SHIPPING AI & FULL-STACK SYSTEMS",
+  "coverDeck": "B.Tech CSBS undergraduate at IEM Kolkata building computer vision models, serverless bots, and full-stack web apps.",
+  "sidePanelLine": "The builder from Kolkata. Introducing Deepfake Detector, Insta Growth Kit & more...",
+  "rotatingBadgeText": "BUILDER • SHIPPER • STUDENT • 2026 •",
+  "projects": [
+    {
+      "slug": "deepfake-detection",
+      "repoName": "Deepfake_Detection2",
+      "issueNumber": "ISSUE 01",
+      "displayTitle": "DEEPFAKE DETECTOR",
+      "coverLine": "CATCHING SYNTHETIC FACES AT 140K SCALE",
+      "deck": "Image-based deepfake detection system combining MTCNN face extraction and EfficientNetB0 inference across FastAPI and React.",
+      "liveUrl": "https://deepfake-detection2-indol.vercel.app",
+      "repoUrl": "https://github.com/Prakitesh28/Deepfake_Detection2",
+      "extraLinks": [
+        {
+          "label": "Hugging Face Space (Grad-CAM)",
+          "url": "https://huggingface.co/spaces/AdityaRoy2026/deepfake-detector"
+        },
+        {
+          "label": "Training & Colab Repo",
+          "url": "https://github.com/Prakitesh28/Deepfake_Detection"
+        }
+      ],
+      "stack": [
+        "Python",
+        "TensorFlow",
+        "EfficientNetB0",
+        "MTCNN",
+        "OpenCV",
+        "FastAPI",
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "Render",
+        "Vercel"
+      ],
+      "problem": "AI-manipulated face images are increasingly convincing to the naked eye, making automated manipulated-media screening necessary for everyday verification workflows.",
+      "whatIBuilt": [
+        "Trained an image-based binary classifier using transfer learning on EfficientNetB0 (TensorFlow) across a dataset of roughly 140,000 face images.",
+        "Integrated MTCNN face detection and OpenCV RGB preprocessing to crop faces cleanly to 224x224 before model inference.",
+        "Served the model through a FastAPI backend deployed on Render connected to a React + Vite frontend on Vercel.",
+        "Presented the system as an academic research poster under Prof. Dr. Subhadip Chanda (Team of 5, March 2026)."
+      ],
+      "whatILearned": "Shipping an ML model into production is mostly systems debugging: resolving Python version conflicts, missing native dependencies on Render, and Git repository sync problems taught me how to keep inference APIs reliable.",
+      "verifiedSource": "CVs (Mar 2026) + GitHub Deepfake_Detection2 & Deepfake_Detection README"
+    },
+    {
+      "slug": "insta-growth-kit",
+      "repoName": "Dm-bot-insta-ad-live",
+      "issueNumber": "ISSUE 02",
+      "displayTitle": "INSTA GROWTH KIT",
+      "coverLine": "SERVERLESS REEL-TO-DM AUTOMATION ON THE EDGE",
+      "deck": "End-to-end Instagram Reel comment-to-DM bot powered by Cloudflare Workers, Gemini AI, Meta Graph API, and Google Sheets.",
+      "liveUrl": null,
+      "repoUrl": "https://github.com/Prakitesh28/Dm-bot-insta-ad-live",
+      "stack": [
+        "JavaScript",
+        "Cloudflare Workers",
+        "Cloudflare KV",
+        "Gemini 3.5 Flash-Lite",
+        "Meta Instagram Graph API",
+        "Google Sheets",
+        "GitHub Actions"
+      ],
+      "problem": "Creators and small brands lose high-intent Reel leads when price or link questions sit unanswered in comment threads.",
+      "whatIBuilt": [
+        "Scheduled a 1-minute Cloudflare Worker cron pipeline that polls new Instagram Reel comments and classifies intent with Gemini 3.5 Flash-Lite plus deterministic English/Hindi/Hinglish fallbacks.",
+        "Built replyGuard with Cloudflare KV reserve-before-send deduplication, blocked-term filters, own-handle protection, and Meta's 7-day reply eligibility window.",
+        "Implemented followUpHandler to answer customer DMs strictly from a grounded fact-card JSON while rejecting price-override attempts and flagging unknown queries for owner handoff.",
+        "Logged every reply, follow-up, and handoff row into Google Sheets via Apps Script, backed by GitHub Actions CI tests."
+      ],
+      "whatILearned": "Designing guardrails around LLM replies — deterministic keyword fallbacks, KV idempotency locks, and strict fact-card grounding — prevents duplicate messages and hallucinated pricing.",
+      "verifiedSource": "GitHub Dm-bot-insta-ad-live README + LinkedIn Profile"
+    },
+    {
+      "slug": "farmledger",
+      "repoName": "dbms-project",
+      "issueNumber": "ISSUE 03",
+      "displayTitle": "FARMLEDGER DBMS",
+      "coverLine": "AUDIT-GRADE SQLITE LEDGER FOR FARM OPERATIONS",
+      "deck": "Three-tier agricultural inventory and crop-planning platform with normalized SQLite triggers, Express REST API, and an interactive SQL sandbox.",
+      "liveUrl": null,
+      "repoUrl": "https://github.com/Prakitesh28/dbms-project",
+      "stack": [
+        "React 18",
+        "Vite",
+        "Tailwind CSS",
+        "Recharts",
+        "Node.js",
+        "Express.js",
+        "SQLite",
+        "SQL Triggers"
+      ],
+      "problem": "Small and medium-scale farm managers rely on fragmented paper notes or spreadsheets, leading to input stockouts, untracked cost per acre, and unmeasured yield variance.",
+      "whatIBuilt": [
+        "Modeled normalized relational tables in SQLite with database triggers enforcing inventory and ledger integrity across purchases, field applications, harvests, and sales.",
+        "Built a Node.js + Express REST layer featuring analytical projections, Open-Meteo weather integration, PRAGMA schema introspection, and a safe SQL query executor.",
+        "Crafted a React 18 + Vite frontend with Recharts visualizations and an interactive DBMS Lab & live SQL sandbox."
+      ],
+      "whatILearned": "Pushing integrity rules down into relational constraints and database triggers keeps application code simpler and eliminates silent stock drift.",
+      "verifiedSource": "GitHub dbms-project README"
+    },
+    {
+      "slug": "netflix-movie-clustering",
+      "repoName": "Netflix-Style-Intelligence-Group-Movies-Using-Unsupervised-Learning",
+      "issueNumber": "ISSUE 04",
+      "displayTitle": "NETFLIX CLUSTERING",
+      "coverLine": "GROUPING 5,225 MOVIES WITH UNSUPERVISED ML",
+      "deck": "Benchmarking manual rules, K-Means, and Hierarchical Clustering across 5,225 cleaned Netflix movies using numeric metadata features.",
+      "liveUrl": null,
+      "repoUrl": "https://github.com/Prakitesh28/Netflix-Style-Intelligence-Group-Movies-Using-Unsupervised-Learning",
+      "stack": [
+        "Python",
+        "Jupyter Notebook",
+        "Scikit-learn",
+        "Pandas",
+        "NumPy",
+        "K-Means",
+        "Hierarchical Clustering"
+      ],
+      "problem": "Streaming catalogues need coherent content buckets without relying solely on manual editorial tagging.",
+      "whatIBuilt": [
+        "Cleaned the 7,787-title Netflix catalogue down to 5,225 movies and engineered numeric features (runtime minutes, release year, maturity rating, and genre count).",
+        "Implemented and timed three clustering strategies: manual heuristic bucketing, scaled K-Means, and agglomerative Hierarchical Clustering with dendrogram inspection.",
+        "Compared runtime performance and cluster interpretability visually across approaches."
+      ],
+      "whatILearned": "Feature scaling and choosing meaningful numeric proxies matter more than complex algorithms when evaluating unsupervised clusters.",
+      "verifiedSource": "GitHub Netflix-Style-Intelligence-Group-Movies-Using-Unsupervised-Learning README"
+    },
+    {
+      "slug": "mamaearth-genai-pipeline",
+      "repoName": "capstone_project",
+      "issueNumber": "ISSUE 05",
+      "displayTitle": "MAMAEARTH PIPELINE",
+      "coverLine": "SQL TO PYTHON TO GENAI WITH ZERO HALLUCINATED STATS",
+      "deck": "Three-layer analytics pipeline turning Mamaearth customer, product, and order SQL tables into grounded executive narratives.",
+      "liveUrl": null,
+      "repoUrl": "https://github.com/Prakitesh28/capstone_project",
+      "stack": [
+        "SQL",
+        "SQLite",
+        "Python",
+        "Pandas",
+        "Google GenAI SDK"
+      ],
+      "problem": "Asking an LLM directly to analyze business tables invites invented numbers and fragile reporting.",
+      "whatIBuilt": [
+        "Built a strict three-stage pipeline: SQLite schema + seed scripts, a Python pandas cleaning/deduplication & return-rate analysis layer, and a Google GenAI narrative layer.",
+        "Enforced an architectural invariant where the GenAI narrator consumes computed `findings.json` strictly so no layer reports a metric it did not compute or receive."
+      ],
+      "whatILearned": "Separating deterministic SQL/pandas computation from LLM narrative synthesis lets you get readable Situation-Complication-Resolution reports without sacrificing numeric accuracy.",
+      "verifiedSource": "GitHub capstone_project README"
+    },
+    {
+      "slug": "apex",
+      "repoName": "APEX",
+      "issueNumber": "ISSUE 06",
+      "displayTitle": "APEX FITNESS",
+      "coverLine": "KINETIC TRAINING & SELF-IMPROVEMENT PLATFORM",
+      "deck": "A cinematic Next.js 16, TypeScript, and Supabase fitness and self-improvement application in active development.",
+      "liveUrl": null,
+      "repoUrl": "https://github.com/Prakitesh28/APEX",
+      "extraLinks": [
+        {
+          "label": "Earlier Prototype (Fitness-)",
+          "url": "https://github.com/Prakitesh28/Fitness-"
+        }
+      ],
+      "stack": [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS",
+        "Supabase",
+        "GSAP",
+        "Lenis",
+        "Framer Motion",
+        "Recharts",
+        "Zustand"
+      ],
+      "problem": "Fitness tracking apps often feel sterile and utilitarian, making daily consistency feel like data entry rather than progression.",
+      "whatIBuilt": [
+        "Architected a Next.js 16 + React 19 + TypeScript application backed by Supabase and Zustand state management.",
+        "Combined GSAP, Lenis smooth scroll, Framer Motion, and Recharts progress charts into a dark high-contrast athletic UI."
+      ],
+      "whatILearned": "Coordinating scroll-driven motion libraries (GSAP + Lenis) alongside React state requires disciplined lifecycle cleanup and strict separation between data stores and animation layers.",
+      "verifiedSource": "GitHub APEX repository & package.json"
+    }
+  ]
+}

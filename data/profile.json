@@ -1,0 +1,168 @@
+{
+  "$schema": "./profile.schema.json",
+  "name": "Prakitesh Bakshi",
+  "mastheadName": "PRAKITESH",
+  "headline": "B.Tech CSBS @ IEM Kolkata '28 · Full-Stack & Applied AI/ML Builder",
+  "roleTagline": "Computer Science & Business Systems undergraduate building full-stack web apps and applied AI/ML systems.",
+  "location": {
+    "display": "Kolkata, West Bengal, India",
+    "region": "West Bengal, India"
+  },
+  "contact": {
+    "email": "prakiteshbakshi28@gmail.com",
+    "githubUrl": "https://github.com/Prakitesh28",
+    "githubUsername": "Prakitesh28",
+    "linkedinUrl": "https://www.linkedin.com/in/prakitesh-bakshi-90872931a",
+    "leetcodeHandle": "prakitesh4567",
+    "leetcodeUrl": "https://leetcode.com/u/prakitesh4567/"
+  },
+  "about": {
+    "summary": "B.Tech Computer Science and Business Systems undergraduate at IEM Kolkata (MAKAUT, 2024–2028) combining software engineering fundamentals with applied AI/ML. Builds full-stack web applications with React, Next.js, FastAPI, Node.js, and SQL/Supabase, alongside computer-vision and LLM workflows in Python and TensorFlow. Seeking Software Development or AI/ML internship opportunities.",
+    "voiceQuote": "I BUILD BY DOING.",
+    "interview": [
+      {
+        "id": "builder-style",
+        "question": "What kind of builder are you?",
+        "answer": "I learn fastest by shipping live stacks—from a 140K-image EfficientNetB0 deepfake detector and SQLite ledger triggers to a Cloudflare Workers Instagram DM bot. I'd rather debug real production constraints than leave code sitting in a notebook."
+      },
+      {
+        "id": "ai-vs-web",
+        "question": "How do AI/ML and full-stack engineering fit together in your work?",
+        "answer": "Models only become useful when people can run them reliably in a clean browser workflow. I pair Python, TensorFlow, OpenCV, and Gemini with Next.js, FastAPI, and edge workers to ship end-to-end systems."
+      }
+    ]
+  },
+  "education": [
+    {
+      "institution": "Institute of Engineering & Management (IEM), Kolkata (MAKAUT)",
+      "degree": "B.Tech, Computer Science and Business Systems (CSBS)",
+      "period": "2024–2028 (Expected)",
+      "score": "CGPA: 7.2/10.0 (through Semester 5)",
+      "notes": "Focus on software engineering, algorithms, DBMS, and business-oriented systems."
+    },
+    {
+      "institution": "Darjeeling Public School",
+      "degree": "Higher Secondary (Class XII)",
+      "period": "Completed",
+      "score": "70%"
+    },
+    {
+      "institution": "St. Michael's School (Don Bosco School on LinkedIn)",
+      "degree": "Secondary (Class X)",
+      "period": "Completed",
+      "score": "89%"
+    }
+  ],
+  "experience": [
+    {
+      "organization": "GirlScript Summer of Code (GSSoC)",
+      "role": "Open-Source Contributor & Mentee",
+      "period": "2026",
+      "tracks": ["AI Agents", "Open Source"],
+      "bullets": [
+        "Selected into the AI Agents and Open Source tracks, contributing to GitHub-hosted open-source repositories.",
+        "Collaborated on AlgoMate, an open-source DSA learning platform built with Next.js, React, Tailwind CSS, Supabase/PostgreSQL, GSAP, Framer Motion, and Recharts."
+      ]
+    },
+    {
+      "organization": "JPMorgan Chase (Forage)",
+      "role": "Software Engineering Virtual Experience",
+      "period": "May 2026",
+      "bullets": [
+        "Completed software engineering environment setup, repository integration, and testing tasks."
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Introduction to AI",
+      "issuer": "LinkedIn Profile",
+      "year": null,
+      "status": "completed",
+      "source": "Profile.pdf"
+    },
+    {
+      "title": "Insta Growth Kit",
+      "issuer": "LinkedIn Profile",
+      "year": null,
+      "status": "completed",
+      "source": "Profile.pdf"
+    },
+    {
+      "title": "Tutedude Python Course",
+      "issuer": "TuteDude",
+      "year": "2025",
+      "status": "completed",
+      "source": "Profile.pdf"
+    },
+    {
+      "title": "Technology Job Simulation",
+      "issuer": "Deloitte Australia",
+      "year": null,
+      "status": "completed",
+      "source": "Profile.pdf"
+    },
+    {
+      "title": "Software Engineering Job Simulation",
+      "issuer": "JPMorganChase (Forage)",
+      "year": "2026",
+      "status": "completed",
+      "source": "Profile.pdf"
+    },
+    {
+      "title": "Data Analytics with AI and Generative AI",
+      "issuer": "E&ICT Academy, IIT Roorkee (with Masai School)",
+      "year": "2026",
+      "status": "awaited",
+      "source": "CV"
+    }
+  ],
+  "skills": {
+    "languages": [
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "C",
+      "Java",
+      "SQL",
+      "Embedded C"
+    ],
+    "aiMl": [
+      "TensorFlow",
+      "EfficientNetB0",
+      "OpenCV",
+      "MTCNN",
+      "NumPy",
+      "Pandas",
+      "Scikit-learn",
+      "Google Gemini / GenAI SDK",
+      "Voice Recognition Systems"
+    ],
+    "web": [
+      "React.js",
+      "Next.js",
+      "Vite",
+      "Tailwind CSS",
+      "FastAPI",
+      "Node.js",
+      "Express.js",
+      "GSAP",
+      "Framer Motion",
+      "Recharts"
+    ],
+    "tools": [
+      "Git",
+      "GitHub",
+      "GitHub Actions",
+      "PostgreSQL",
+      "SQLite",
+      "Supabase",
+      "Firebase",
+      "Cloudflare Workers",
+      "Vercel",
+      "Render",
+      "VS Code",
+      "Embedded Systems"
+    ]
+  }
+}

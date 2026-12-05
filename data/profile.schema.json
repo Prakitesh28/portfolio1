@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Prakitesh28/portfolio1/data/profile.schema.json",
+  "title": "Prakitesh Bakshi Portfolio Profile Schema",
+  "description": "Public profile schema synthesized from LinkedIn PDF and CV/Resume PDFs with private fields excluded.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "mastheadName",
+    "headline",
+    "roleTagline",
+    "location",
+    "contact",
+    "about",
+    "education",
+    "experience",
+    "certifications",
+    "skills"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "minLength": 1 },
+    "mastheadName": { "type": "string", "minLength": 1 },
+    "headline": { "type": "string", "minLength": 1 },
+    "roleTagline": { "type": "string", "minLength": 1 },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["display", "region"],
+      "properties": {
+        "display": { "type": "string", "minLength": 1 },
+        "region": { "type": "string", "minLength": 1 }
+      }
+    },
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "email",
+        "githubUrl",
+        "githubUsername",
+        "linkedinUrl",
+        "leetcodeHandle",
+        "leetcodeUrl"
+      ],
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "githubUrl": { "type": "string", "format": "uri" },
+        "githubUsername": { "type": "string", "minLength": 1 },
+        "linkedinUrl": { "type": "string", "format": "uri" },
+        "leetcodeHandle": { "type": "string", "minLength": 1 },
+        "leetcodeUrl": { "type": "string", "format": "uri" }
+      }
+    },
+    "about": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "voiceQuote", "interview"],
+      "properties": {
+        "summary": { "type": "string", "minLength": 1 },
+        "voiceQuote": { "type": "string", "minLength": 1 },
+        "interview": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "question", "answer"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "question": { "type": "string", "minLength": 1 },
+              "answer": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "education": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["institution", "degree", "period"],
+        "properties": {
+          "institution": { "type": "string", "minLength": 1 },
+          "degree": { "type": "string", "minLength": 1 },
+          "period": { "type": "string", "minLength": 1 },
+          "score": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "experience": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["organization", "role", "period", "bullets"],
+        "properties": {
+          "organization": { "type": "string", "minLength": 1 },
+          "role": { "type": "string", "minLength": 1 },
+          "period": { "type": ["string", "null"] },
+          "tracks": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "bullets": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "certifications": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "issuer", "year", "status", "source"],
+        "properties": {
+          "title": { "type": "string", "minLength": 1 },
+          "issuer": { "type": "string", "minLength": 1 },
+          "year": { "type": ["string", "null"] },
+          "status": { "type": "string", "enum": ["completed", "awaited"] },
+          "source": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "skills": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["languages", "aiMl", "web", "tools"],
+      "properties": {
+        "languages": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "aiMl": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "web": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "tools": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    }
+  }
+}
