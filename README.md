@@ -1,5 +1,7 @@
 # Prakitesh Bakshi — Portfolio ("The Cover Story")
 
+**Live Site:** [https://portfolio1-delta-eosin.vercel.app](https://portfolio1-delta-eosin.vercel.app) · **CV:** [Download PDF](https://portfolio1-delta-eosin.vercel.app/cv.pdf)
+
 ![Prakitesh Bakshi — The Cover Story](docs/preview.webp)
 
 An editorial magazine portfolio for **Prakitesh Bakshi** (`B.Tech CSBS @ IEM Kolkata '28 · Full-Stack & Applied AI/ML Builder`), designed around a cohesive 4-screen magazine issue (**Cover → Work → Profile Bento → Contact**) built with Next.js App Router, TypeScript, Tailwind CSS v4, GSAP, Lenis, `cmdk`, and live GitHub telemetry.
@@ -95,9 +97,11 @@ To add or edit a project:
 
 ## Deploying to Vercel
 
+**Production URL:** [https://portfolio1-delta-eosin.vercel.app](https://portfolio1-delta-eosin.vercel.app)
+
 1. Import `https://github.com/Prakitesh28/portfolio1` in Vercel (**Add New → Project**, Framework Preset: **Next.js**).
 2. Add environment variables in Vercel Project Settings:
-   - `NEXT_PUBLIC_SITE_URL` = your production `https://...` URL
+   - `NEXT_PUBLIC_SITE_URL` = `https://portfolio1-delta-eosin.vercel.app` (or your custom domain)
    - `GITHUB_TOKEN` = read-only GitHub token (recommended for reliable ISR + GraphQL pinned repos)
    - Optional: `RESEND_API_KEY` or `CONTACT_WEBHOOK_URL` for direct email/webhook delivery from `/api/contact`
 3. Deploy (subsequent pushes to `main` redeploy automatically).

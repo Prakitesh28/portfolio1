@@ -1,0 +1,31 @@
+# Dependencies & Build Outputs
+node_modules
+.next
+out
+build
+.vercel
+.git
+
+# Env & Local Private Data
+.env
+.env*
+!.env.example
+data/private.local.json
+AGENTS.md
+
+# Local Tooling, Models, Originals & Verification Artifacts
+tools
+assets
+artifacts
+tests
+docs
+coverage
+playwright-report
+test-results
+e2e-artifacts
+lighthouse-artifacts
+*.webm
+*lighthouse*.html
+*lighthouse*.json
+*.log
+*.tsbuildinfo
