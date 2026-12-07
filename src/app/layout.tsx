@@ -134,8 +134,17 @@ export default function RootLayout({
   ].join(" ");
 
   return (
-    <html lang="en" suppressHydrationWarning className={fontClassNames}>
+    <html
+      lang="en"
+      data-type="software"
+      data-site-kind="software"
+      data-radius="sharp"
+      suppressHydrationWarning
+      className={fontClassNames}
+    >
       <head>
+        <meta name="page-type" content="software" />
+        <meta name="site-kind" content="software" />
         <script dangerouslySetInnerHTML={{ __html: KIT_INIT_SCRIPT }} />
         <script
           type="application/ld+json"

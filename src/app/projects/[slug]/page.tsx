@@ -127,6 +127,21 @@ export default async function ProjectCaseStudyPage({
         className="surface-ink bg-[#0B0B0F] text-[#F4F1EA] border-b-2 border-[#0B0B0F]"
       >
         <div className="pb-container pb-section-pad">
+          <div className="grid items-end gap-5 lg:grid-cols-12">
+            <div className="lg:col-span-9">
+              <h1
+                id="case-study-title"
+                className="font-display uppercase leading-[0.82] tracking-[-0.03em] text-white"
+                style={{ fontSize: "clamp(3.4rem, 9vw, 8.5rem)" }}
+              >
+                {project.displayTitle}
+              </h1>
+            </div>
+            <p className="font-display text-[clamp(5rem,10vw,9rem)] leading-[0.7] text-[var(--kit-primary)] text-right lg:col-span-3">
+              {project.issueNumber.replace(/\D/g, "")}
+            </p>
+          </div>
+
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/20 pb-4 mb-6">
             <div className="flex flex-wrap items-center gap-3">
               <span className="px-2.5 py-1 bg-[var(--kit-primary)] text-white rounded-[2px] font-mono text-[12px] font-bold uppercase tracking-[0.08em]">
@@ -140,14 +155,6 @@ export default async function ProjectCaseStudyPage({
               Verified Source: {project.verifiedSource}
             </span>
           </div>
-
-          <h1
-            id="case-study-title"
-            className="font-display uppercase leading-[0.88] tracking-[-0.01em] text-white"
-            style={{ fontSize: "clamp(3rem, 7vw, 5.5rem)" }}
-          >
-            {project.displayTitle}
-          </h1>
 
           <p className="mt-4 font-mono font-bold text-[20px] uppercase tracking-[0.02em] text-[#F2C300]">
             {project.coverLine}

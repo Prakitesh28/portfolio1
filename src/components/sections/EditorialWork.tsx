@@ -27,11 +27,13 @@ export function EditorialWork({ projects, github }: { projects: EditorialProject
                 <div className={`lg:col-span-3 ${even ? "lg:order-3" : ""}`}>
                   <p className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--kit-primary)]">{project.issueNumber}</p>
                   <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink)]/55">{repo?.primaryLanguage ?? project.stack[0]}</p>
-                  <div className="mt-8 hidden aspect-[4/3] border-2 border-[var(--ink)] bg-[var(--kit-primary)] p-4 lg:block">
-                    <div className="h-full border border-white/35 p-3">
-                      <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-white/70">Repository index</p>
-                      <p className="mt-10 break-words font-display text-[clamp(2rem,4vw,4.5rem)] uppercase leading-[0.82] text-white">{String(index + 1).padStart(2, "0")}</p>
-                    </div>
+                  <div className="project-archive-frame mt-8 hidden aspect-[4/3] overflow-hidden border-2 border-[var(--ink)] bg-white lg:block">
+                    {index === 0 && <div className="relative h-full bg-[var(--kit-primary)] p-4"><div className="absolute inset-[16%] rounded-full border-[3px] border-white"><div className="absolute left-1/2 top-1/2 h-1 w-[70%] -translate-x-1/2 -translate-y-1/2 bg-gold" /><div className="absolute left-1/2 top-1/2 h-[70%] w-1 -translate-x-1/2 -translate-y-1/2 bg-gold" /></div><p className="absolute bottom-3 left-3 font-mono text-[9px] font-bold uppercase text-white">140K face dataset</p></div>}
+                    {index === 1 && <div className="relative h-full bg-[#17171d] p-5"><div className="absolute left-5 top-5 w-[72%] border-2 border-gold p-3 font-mono text-[9px] font-bold uppercase text-gold">Reel comment</div><div className="absolute bottom-5 right-5 w-[72%] border-2 border-white p-3 font-mono text-[9px] font-bold uppercase text-white">Grounded reply</div></div>}
+                    {index === 2 && <div className="grid h-full grid-cols-5 gap-1 bg-gold p-4">{Array.from({ length: 20 }).map((_, cell) => <div key={cell} className="border border-[var(--ink)] bg-white/75" />)}</div>}
+                    {index === 3 && <div className="relative h-full bg-[var(--ink)]"><div className="absolute left-[12%] top-[18%] h-[44%] w-[44%] rounded-full border-2 border-gold" /><div className="absolute bottom-[12%] right-[10%] h-[38%] w-[38%] rounded-full border-2 border-[var(--kit-primary)]" /><p className="absolute bottom-3 right-3 font-mono text-[9px] font-bold uppercase text-white">5,225 films</p></div>}
+                    {index === 4 && <div className="flex h-full flex-col justify-center gap-3 bg-gold p-5"><div className="border-2 border-[var(--ink)] bg-white px-3 py-2 font-mono text-[9px] font-bold uppercase">SQL / facts</div><div className="ml-8 border-2 border-[var(--ink)] bg-[var(--ink)] px-3 py-2 font-mono text-[9px] font-bold uppercase text-white">Python / findings</div><div className="ml-16 border-2 border-[var(--ink)] bg-white px-3 py-2 font-mono text-[9px] font-bold uppercase">GenAI / narrative</div></div>}
+                    {index === 5 && <div className="relative h-full bg-[var(--kit-primary)] p-5"><div className="absolute bottom-5 left-5 h-[52%] w-[18%] border-2 border-white bg-white/10" /><div className="absolute bottom-5 left-[30%] h-[72%] w-[18%] border-2 border-gold bg-gold/25" /><div className="absolute bottom-5 left-[55%] h-[38%] w-[18%] border-2 border-white bg-white/10" /><p className="absolute right-3 top-3 font-mono text-[9px] font-bold uppercase text-white">Active build</p></div>}
                   </div>
                 </div>
 

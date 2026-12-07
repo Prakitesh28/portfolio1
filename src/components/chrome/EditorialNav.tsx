@@ -67,7 +67,7 @@ export function EditorialNav({ monogramSlot }: EditorialNavProps) {
         {/* Scroll-Linked Page Index */}
         <nav
           aria-label="Magazine page index"
-          className="hidden md:flex items-center gap-0.5 lg:gap-1"
+          className="flex items-center gap-0.5 md:gap-1"
         >
           {NAV_PAGES.map((item) => {
             const isCurrent = activePage === item.page;
@@ -83,7 +83,7 @@ export function EditorialNav({ monogramSlot }: EditorialNavProps) {
                 }`}
               >
                 <span>{item.page}</span>
-                <span>{item.label}</span>
+                <span className="hidden sm:inline">{item.label}</span>
               </a>
             );
           })}
@@ -92,7 +92,7 @@ export function EditorialNav({ monogramSlot }: EditorialNavProps) {
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <span
             data-page-indicator={activePage}
-            className="font-mono text-[12px] font-bold uppercase tracking-[0.04em] bg-[#0B0B0F]/90 text-[#F2C300] px-2 py-1.5 border-2 border-[#0B0B0F] rounded-[2px]"
+            className="hidden sm:inline font-mono text-[12px] font-bold uppercase tracking-[0.04em] bg-[#0B0B0F]/90 text-[#F2C300] px-2 py-1.5 border-2 border-[#0B0B0F] rounded-[2px]"
             aria-label={`Page ${activePage} of 04`}
           >
             PAGE {activePage} / 04
