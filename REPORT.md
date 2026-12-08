@@ -1,40 +1,35 @@
-# Portfolio Upgrade Report
+# Portfolio Upgrade & Structure Report
 
 ## Summary of Changes
-- **Safety Backup**: Tagged `main` as `backup-before-upgrade` and pushed the tag to `origin`.
-- **Glass Surfaces & Ambient Depth**:
-  - Added `AmbientLayer` (`src/components/AmbientLayer.tsx`) with drifting soft `#3300FF` and `#FBEBFD` blurred background blobs and a 60fps top scroll progress bar (`transform: scaleX`).
-  - Added frosted glass (`.glass-surface`, `.glass-label` in `src/app/globals.css`) with solid AA-contrast fallbacks (`rgba(254, 248, 247, 0.96)` / `rgba(251, 235, 253, 0.96)`) on the Top Bar, floating `*` labels, pills, and contact card.
-- **Interactive Hero Portrait (`src/components/Poster.tsx`)**:
-  - Gentle 3D cursor tilt (`perspective(800px) rotateX/Y`) with a moving radial light reflection overlay (without altering or distorting the face).
-  - Hovering the photo spreads the two `#FBEBFD` labels outward around the monitor.
-  - Click, tap, or keyboard (`Enter`/`Space`) cycles through three states: `"👋 Hey! I'm Prakitesh"`, skill chips (`Next.js`, `Python`, `TensorFlow`, `FastAPI`), and `"open to internships"`.
-- **Motion (`src/app/globals.css`, `src/components/MagneticPill.tsx`)**:
-  - Single hero entrance animation on load (`hero-entrance`).
-  - Monitors tilt into place on scroll via `IntersectionObserver` (60fps `transform` + `opacity`, no scroll hijacking).
-  - Magnetic pill buttons (`MagneticPill`) for URL bars, Resume, Email, Live demo, and Code actions.
-  - Full `prefers-reduced-motion: reduce` support.
-- **Automatic Email (`src/app/api/contact/route.ts`, `src/components/ContactForm.tsx`)**:
-  - Implemented `POST /api/contact` using `nodemailer` + Gmail SMTP (`smtp.gmail.com:465`), sending inquiries to `prakiteshbakshi28@gmail.com` with `replyTo` set to the sender and sending the sender a fixed thank-you email with the resume link (`https://portfolio1-delta-eosin.vercel.app/cv.pdf`) without echoing their text.
-  - Added input validation, honeypot (`website`), and per-IP (5 / 15m) + per-email (3 / 15m) rate limits.
-  - Added `GET /api/contact` status check and `mailto:prakiteshbakshi28@gmail.com` fallback when `GMAIL_USER` / `GMAIL_APP_PASSWORD` are not set.
-- **Recruiter Essentials (`src/app/page.tsx`)**:
-  - First screen includes who I am, role wanted (`Seeking Software / AI-ML Internships`), `Resume (PDF)`, and `prakiteshbakshi28@gmail.com`.
-  - Each project displays one-line `Problem`, `Built`, and `Result` grounded in `data/editorial.json`, plus working `Live demo` (where available) and `Code` buttons.
+- **Hero & Structure**:
+  - Updated Hero (`src/app/page.tsx`) to display name (`prakitesh bakshi`), role (`"Aspiring software and AI/ML engineer"`), graduation year (`B.Tech CSBS · IEM Kolkata · Class of 2028`), Resume (`/cv.pdf`), and Email (`prakiteshbakshi28@gmail.com`) in the first screen.
+  - Featured **3 projects as full posters** (`deepfake detector`, `farmledger`, `insta growth kit`), each with a 5-part write-up (`Problem`, `My part`, `Key decision`, `Challenge`, `Result`) grounded strictly in `data/` and repo facts.
+  - Moved `netflix clustering`, `mamaearth pipeline`, and `apex (in progress)` into a compact **More projects** list.
+  - Updated sticky `TopBar` (`PRAKITESH BAKSHI | THINGS I BUILD | CONTACT | RESUME`) so Contact is reachable from every screen.
+- **Four New Features + Custom 404**:
+  1. **Job Match (`src/components/JobMatch.tsx`)**: Client-side keyword matching against `profile.skills` and project stacks/titles. No paid API, no stored text, no fake percentage score.
+  2. **Demo Clips (`public/projects/deepfake-demo.webm`)**: Recorded a 15-second muted `.webm` screen recording of the live Deepfake Detector app (`https://deepfake-detection2-indol.vercel.app`), played on click inside the monitor (`"Play 15s demo clip"`). Skipped demo clips for `farmledger` and `insta growth kit` because neither has a live deployed URL (`liveUrl: null`).
+  3. **Demo Status (`src/app/api/deepfake-status/route.ts`, `src/components/DemoStatus.tsx`)**: Checks Deepfake Detector availability and displays `"waking up, please wait"` if slow or `"backend awake"` when responsive.
+  4. **Vercel Web Analytics (`src/app/layout.tsx`)**: Added `<Analytics />` from `@vercel/analytics/next` with no cookie popup tools or on-page visitor counter.
+  5. **Custom 404 (`src/app/not-found.tsx`)**: Poster-styled 404 page matching the `#FEF8F7` / `#2D1B19` / `#3300FF` / `#FBEBFD` palette.
+- **Mobile & Performance Optimizations**:
+  - Switched Hero portrait to `me-1080.webp`, added `loading="lazy"` on below-the-fold project screenshots, hid blurred background blobs on mobile (`hidden md:block`), and scoped `backdrop-filter: blur(...)` to `@media (min-width: 768px)`.
+
+## TODO (Team & Environment)
+- **TODO (Deepfake Detector team split)**: `deepfake detector` was a team project of 5 under Prof. Dr. Subhadip Chanda. Document the exact individual responsibilities of the other 4 teammates (e.g., dataset curation, EfficientNetB0 training, MTCNN pipeline, Grad-CAM Space) if you want them itemized beyond your verified frontend/deployment work.
+- **TODO (Automatic Email SMTP)**: `GMAIL_USER` and `GMAIL_APP_PASSWORD` are not configured in `.env.local` or Vercel yet, so a live test email could not be sent and `#contact` uses the `mailto:prakiteshbakshi28@gmail.com` fallback.
 
 ## Verification Results
 - **`npm run lint`**: Passed (`0` errors, `0` warnings).
 - **`npm run build`**: Passed cleanly.
 - **Lighthouse (production `next start`)**: **Performance 97**, **Accessibility 100**.
-- **Responsive & Interactive Checks**:
-  - `1440px`, `390px`, `360px`: `scrollWidth === innerWidth` (no horizontal overflow), `0` missing image `alt` attributes.
-  - Verified all 3 interactive portrait click states (`"👋 Hey! I'm Prakitesh"`, skill chips, `"open to internships"`).
-  - Verified all project live/repo URLs and GitHub profile URL return HTTP `200`.
-  - Screenshots captured: `upgrade-1440.png` and `upgrade-390.png`.
-
-## What Works vs. What Does Not
-- **Works**: Glass surfaces with solid fallback, drifting blobs, scroll progress bar, hero entrance, scroll-tilt monitors, magnetic pills, interactive 3D portrait + 3-state cycle, recruiter first-screen essentials, project Problem/Built/Result summaries, Live demo/Code links, `GET /api/contact` status detection, and `mailto:` fallback.
-- **Not Active Yet (Missing Credentials)**: `GMAIL_USER` and `GMAIL_APP_PASSWORD` are not set in `.env.local` or Vercel environment variables, so a live test email could not be sent and the contact section displays the `mailto:prakiteshbakshi28@gmail.com` fallback. To enable automatic SMTP delivery, add `GMAIL_USER` and `GMAIL_APP_PASSWORD` in Vercel Project Settings -> Environment Variables and redeploy.
+- **Feature & Responsive Checks**:
+  - `1440px`, `390px`, `360px`: `scrollWidth === innerWidth` (no horizontal overflow).
+  - Job Match matched `Python`, `SQL`, `Next.js`, `FastAPI`, `SQLite` and corresponding projects.
+  - Deepfake Detector 15s demo clip toggled `<video>` on click.
+  - `/api/deepfake-status` returned `{"status":"awake","latencyMs":223}`.
+  - `/does-not-exist` returned HTTP `404` with `"404"` heading.
+  - Screenshots captured: `final2-1440.png` and `final2-390.png`.
 
 ## Live Deployment Status
 - **GitHub `main`**: Pushed.

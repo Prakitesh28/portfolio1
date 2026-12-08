@@ -1,97 +1,94 @@
 import { AmbientLayer } from "@/components/AmbientLayer";
 import { ContactForm } from "@/components/ContactForm";
-import { Poster, type PosterLabel, type ProjectSummaryLines } from "@/components/Poster";
+import { DemoStatus } from "@/components/DemoStatus";
+import { JobMatch } from "@/components/JobMatch";
+import { Poster, type PosterLabel, type ProjectWriteUp } from "@/components/Poster";
 import { TopBar } from "@/components/TopBar";
 import { getEditorial, getProfile } from "@/lib/data";
 
-interface ProjectDisplayConfig {
+interface FeaturedConfig {
+  slug: string;
   posterName: string;
   screenshotSrc?: string;
   screenshotAlt?: string;
+  demoVideoSrc?: string;
   isTallScreenshot?: boolean;
-  statusTag?: string;
   labels: [PosterLabel, PosterLabel];
-  summary: ProjectSummaryLines;
+  writeUp: ProjectWriteUp;
 }
 
-const PROJECT_CONFIG: Record<string, ProjectDisplayConfig> = {
-  "deepfake-detection": {
+const FEATURED_PROJECTS: FeaturedConfig[] = [
+  {
+    slug: "deepfake-detection",
     posterName: "deepfake detector",
     screenshotSrc: "/projects/deepfake-detector.png",
     screenshotAlt: "Deepfake Detector live web application",
+    demoVideoSrc: "/projects/deepfake-demo.webm",
     isTallScreenshot: true,
     labels: [
       { text: "EfficientNetB0 trained on 140K face images" },
       { text: "MTCNN face crop with FastAPI + React" },
     ],
-    summary: {
-      problem: "AI-manipulated face images are difficult to screen manually.",
-      built: "EfficientNetB0 + MTCNN classifier served via FastAPI and React.",
-      result: "Live web app on Vercel + Render and research poster (March 2026).",
+    writeUp: {
+      problem:
+        "AI-manipulated face images are convincing to the naked eye, making automated media screening necessary.",
+      myPart:
+        "Team project of 5 under Prof. Dr. Subhadip Chanda; I worked on the React frontend (`BY PRAKITESH BAKSHI`) and FastAPI/Render deployment integration.",
+      keyDecision:
+        "Cropped faces to 224x224 with MTCNN and OpenCV RGB preprocessing before EfficientNetB0 inference.",
+      challenge:
+        "Resolving Python version conflicts, missing native dependencies on Render, and Git repository sync issues in production.",
+      result:
+        "Deployed live across Vercel + Render and presented as a research poster in March 2026.",
     },
   },
-  "insta-growth-kit": {
-    posterName: "insta growth kit",
-    labels: [
-      { text: "Cloudflare Workers cron + KV deduplication" },
-      { text: "Gemini Flash-Lite English, Hindi & Hinglish" },
-    ],
-    summary: {
-      problem: "Creators lose Reel leads when comment questions go unanswered.",
-      built: "1-min Cloudflare Worker polling Meta Graph API with Gemini intent + KV locks.",
-      result: "Logs leads to Google Sheets with 29 unit tests in GitHub Actions.",
-    },
-  },
-  farmledger: {
+  {
+    slug: "farmledger",
     posterName: "farmledger",
     labels: [
       { text: "Normalized SQLite schema with triggers" },
       { text: "Express REST API + interactive SQL sandbox" },
     ],
-    summary: {
-      problem: "Manual farm logs cause stockouts and untracked cost per acre.",
-      built: "Normalized SQLite ledger with triggers, Express API, and React UI.",
-      result: "Enforces inventory integrity with live weather and SQL sandbox.",
+    writeUp: {
+      problem:
+        "Small and medium farm managers using paper or spreadsheets face input stockouts and untracked cost per acre.",
+      myPart:
+        "Designed the normalized SQLite schema, Express REST layer, and React 18 + Vite frontend.",
+      keyDecision:
+        "Pushed inventory and ledger integrity rules into SQLite relational constraints and database triggers.",
+      challenge:
+        "Preventing silent stock drift across purchases, field applications, harvests, and sales.",
+      result:
+        "Shipped a three-tier platform with Recharts analytics, Open-Meteo weather integration, and a safe SQL sandbox.",
     },
   },
-  "netflix-movie-clustering": {
-    posterName: "netflix clustering",
+  {
+    slug: "insta-growth-kit",
+    posterName: "insta growth kit",
     labels: [
-      { text: "5,225 Netflix movies cleaned from 7,787" },
-      { text: "K-Means vs. Hierarchical Clustering" },
+      { text: "Cloudflare Workers cron + KV deduplication" },
+      { text: "Gemini Flash-Lite English, Hindi & Hinglish" },
     ],
-    summary: {
-      problem: "Large streaming catalogues need coherent grouping beyond manual tags.",
-      built: "Benchmarked heuristic rules, scaled K-Means, and Hierarchical clustering.",
-      result: "Grouped 5,225 cleaned Netflix movies and compared runtime and clusters.",
+    writeUp: {
+      problem:
+        "Creators and small brands lose high-intent Reel leads when price or link comments sit unanswered.",
+      myPart:
+        "Built the Cloudflare Worker cron pipeline, `replyGuard` KV deduplication, `followUpHandler`, and Google Sheets logging.",
+      keyDecision:
+        "Grounded DM answers strictly in a fact-card JSON with deterministic English/Hindi/Hinglish fallbacks.",
+      challenge:
+        "Preventing duplicate replies, price-override prompt attempts, and hallucinated answers.",
+      result:
+        "Validated the automated comment-to-DM pipeline with GitHub Actions CI tests.",
     },
   },
-  "mamaearth-genai-pipeline": {
-    posterName: "mamaearth pipeline",
-    labels: [
-      { text: "SQLite → Python pandas → Google GenAI" },
-      { text: "Verified findings.json, zero invented stats" },
-    ],
-    summary: {
-      problem: "Direct LLM querying on business tables risks invented numbers.",
-      built: "SQLite + pandas analysis feeding verified findings.json to Gemini.",
-      result: "Corrected revenue to INR 97,358 and passed 5/5 metric accuracy checks.",
-    },
-  },
-  apex: {
-    posterName: "apex",
-    statusTag: "in progress",
-    labels: [
-      { text: "Next.js 16 + TypeScript + Supabase" },
-      { text: "Athletic training & progress tracking" },
-    ],
-    summary: {
-      problem: "Fitness trackers often feel utilitarian rather than motivating.",
-      built: "Next.js 16, React 19, TypeScript, Supabase, and Recharts platform.",
-      result: "In active development.",
-    },
-  },
-};
+];
+
+const MORE_PROJECT_SLUGS = [
+  "netflix-movie-clustering",
+  "mamaearth-genai-pipeline",
+  "apex",
+];
 
 function formatCertLine(cert: {
   title: string;
@@ -122,6 +119,22 @@ export default function HomePage() {
     process.env.GMAIL_USER?.trim() && process.env.GMAIL_APP_PASSWORD?.trim()
   );
 
+  const projectMap = new Map(editorial.projects.map((p) => [p.slug, p]));
+  const allSkills = [
+    ...profile.skills.languages,
+    ...profile.skills.aiMl,
+    ...profile.skills.web,
+    ...profile.skills.tools,
+  ];
+  const jobMatchProjects = editorial.projects.map((p) => ({
+    slug: p.slug,
+    name: p.displayTitle.toLowerCase(),
+    keywords: [p.displayTitle, p.repoName, ...p.stack],
+    href: FEATURED_PROJECTS.some((f) => f.slug === p.slug)
+      ? `#${p.slug}`
+      : "#more-projects",
+  }));
+
   return (
     <div className="relative min-h-screen text-[#2D1B19]">
       <AmbientLayer />
@@ -132,9 +145,9 @@ export default function HomePage() {
           id="hero"
           as="h1"
           name="prakitesh bakshi"
-          description="Computer science student at IEM Kolkata building web apps and AI/ML projects. Looking for software or AI/ML internships."
+          description="Aspiring software and AI/ML engineer"
           pillUrl={profile.contact.githubUrl}
-          screenshotSrc="/portrait/me-2400.webp"
+          screenshotSrc="/portrait/me-1080.webp"
           screenshotAlt="Portrait of Prakitesh Bakshi"
           isPortrait
           recruiterEmail={profile.contact.email}
@@ -146,13 +159,13 @@ export default function HomePage() {
           githubUrl={profile.contact.githubUrl}
         />
 
-        {editorial.projects.map((project) => {
-          const cfg = PROJECT_CONFIG[project.slug];
-          if (!cfg) return null;
+        {FEATURED_PROJECTS.map((cfg) => {
+          const project = projectMap.get(cfg.slug);
+          if (!project) return null;
 
           return (
             <Poster
-              key={project.slug}
+              key={cfg.slug}
               id={project.slug}
               as="h2"
               name={cfg.posterName}
@@ -161,17 +174,64 @@ export default function HomePage() {
               liveUrl={project.liveUrl}
               screenshotSrc={cfg.screenshotSrc}
               screenshotAlt={cfg.screenshotAlt}
+              demoVideoSrc={cfg.demoVideoSrc}
+              demoStatusSlot={
+                cfg.slug === "deepfake-detection" ? <DemoStatus /> : undefined
+              }
               isTallScreenshot={cfg.isTallScreenshot}
-              statusTag={cfg.statusTag}
               labels={cfg.labels}
               stack={project.stack}
               githubUrl={project.repoUrl}
-              summaryLines={cfg.summary}
+              writeUp={cfg.writeUp}
             />
           );
         })}
 
         <div className="mx-auto max-w-[600px] px-5 sm:px-6 pb-16 space-y-10 text-center">
+          {/* Compact More Projects list */}
+          <section id="more-projects" className="pt-8 border-t border-[#2D1B19]">
+            <h2 className="font-display lowercase text-4xl sm:text-5xl leading-[0.95] tracking-[-0.02em]">
+              more projects
+            </h2>
+            <ul className="mt-5 space-y-4 text-left">
+              {MORE_PROJECT_SLUGS.map((slug) => {
+                const project = projectMap.get(slug);
+                if (!project) return null;
+                const isApex = slug === "apex";
+                return (
+                  <li
+                    key={slug}
+                    id={slug}
+                    className="glass-surface rounded-[14px] border border-[#2D1B19] p-4 sm:p-5"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-semibold text-[18px]">
+                        {project.displayTitle.toLowerCase()}
+                        {isApex ? " (in progress)" : ""}
+                      </span>
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[14px] underline underline-offset-4 hover:text-[#3300FF]"
+                      >
+                        GitHub
+                      </a>
+                    </div>
+                    <p className="mt-1.5 text-[15px] leading-[1.45]">
+                      {project.deck}
+                    </p>
+                    <p className="mt-2 text-[13px]">
+                      {project.stack.slice(0, 4).join(" · ")}
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+
+          <JobMatch skills={allSkills} projects={jobMatchProjects} />
+
           <section id="about" className="pt-8 border-t border-[#2D1B19]">
             <h2 className="font-display lowercase text-4xl sm:text-5xl leading-[0.95] tracking-[-0.02em]">
               about

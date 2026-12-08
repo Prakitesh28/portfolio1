@@ -1,16 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { MagneticPill } from "@/components/MagneticPill";
 
 export interface PosterLabel {
   text: string;
 }
 
-export interface ProjectSummaryLines {
+export interface ProjectWriteUp {
   problem: string;
-  built: string;
+  myPart: string;
+  keyDecision: string;
+  challenge: string;
   result: string;
 }
 
@@ -24,6 +26,8 @@ export interface PosterProps {
   liveUrl?: string | null;
   screenshotSrc?: string;
   screenshotAlt?: string;
+  demoVideoSrc?: string;
+  demoStatusSlot?: ReactNode;
   isPortrait?: boolean;
   isTallScreenshot?: boolean;
   statusTag?: string;
@@ -31,7 +35,7 @@ export interface PosterProps {
   stack: string[];
   githubUrl: string;
   recruiterEmail?: string;
-  summaryLines?: ProjectSummaryLines;
+  writeUp?: ProjectWriteUp;
 }
 
 function AsteriskIcon() {
@@ -146,11 +150,7 @@ function DraggableLabel({ text, side, spread = false }: DraggableLabelProps) {
   );
 }
 
-const PORTRAIT_STATES = [
-  "wave",
-  "skills",
-  "internships",
-] as const;
+const PORTRAIT_STATES = ["wave", "skills", "internships"] as const;
 
 export function Poster({
   id,
@@ -162,6 +162,8 @@ export function Poster({
   liveUrl,
   screenshotSrc,
   screenshotAlt,
+  demoVideoSrc,
+  demoStatusSlot,
   isPortrait = false,
   isTallScreenshot = false,
   statusTag,
@@ -169,7 +171,7 @@ export function Poster({
   stack,
   githubUrl,
   recruiterEmail,
-  summaryLines,
+  writeUp,
 }: PosterProps) {
   const Heading = as;
   const isHero = as === "h1";
@@ -177,8 +179,8 @@ export function Poster({
 
   const monitorRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(isHero);
+  const [playingClip, setPlayingClip] = useState(false);
 
-  // Interactive hero portrait state
   const [portraitHover, setPortraitHover] = useState(false);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50 });
   const [photoStateIdx, setPhotoStateIdx] = useState<number>(-1);
@@ -255,11 +257,10 @@ export function Poster({
         {description}
       </p>
 
-      {/* Hero first-screen recruiter actions */}
       {isHero && recruiterEmail && (
         <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 text-[14px] font-medium">
           <span className="glass-label rounded-full border border-[#2D1B19] px-3.5 py-1.5 text-[#2D1B19]">
-            Seeking Software / AI-ML Internships
+            B.Tech CSBS · IEM Kolkata · Class of 2028
           </span>
           <MagneticPill
             href="/cv.pdf"
@@ -278,7 +279,8 @@ export function Poster({
         </div>
       )}
 
-      {/* Pill bar with URL and search icon */}
+      {demoStatusSlot && <div className="mt-4">{demoStatusSlot}</div>}
+
       <MagneticPill
         href={pillUrl}
         target="_blank"
@@ -289,16 +291,25 @@ export function Poster({
         <SearchIcon />
       </MagneticPill>
 
-      {/* Monitor + Stand + Overlapping Labels */}
       <div className="relative mt-7 w-full max-w-[680px]">
         <div
           ref={monitorRef}
           data-visible={visible ? "true" : "false"}
-          tabIndex={isPortrait ? undefined : 0}
+          tabIndex={isPortrait || playingClip ? undefined : 0}
           aria-label={isPortrait ? undefined : `${name} preview`}
           className="monitor-reveal poster-monitor @container w-full aspect-[16/10] rounded-[14px] border border-[#2D1B19] bg-[#3300FF] overflow-hidden relative flex items-center justify-center"
         >
-          {screenshotSrc ? (
+          {playingClip && demoVideoSrc ? (
+            <video
+              src={demoVideoSrc}
+              muted
+              autoPlay
+              loop
+              playsInline
+              controls
+              className="w-full h-full object-cover"
+            />
+          ) : screenshotSrc ? (
             isPortrait ? (
               <div className="relative w-full h-full flex items-center justify-center p-4 sm:p-6">
                 <button
@@ -327,7 +338,6 @@ export function Poster({
                     priority
                   />
 
-                  {/* Moving light reflection overlay */}
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 transition-opacity duration-300"
@@ -337,7 +347,6 @@ export function Poster({
                     }}
                   />
 
-                  {/* Interactive click/tap state overlay */}
                   <span
                     aria-live="polite"
                     className="pointer-events-none absolute inset-x-2 bottom-2 flex justify-center"
@@ -375,6 +384,7 @@ export function Poster({
                 alt={screenshotAlt ?? `${name} screenshot`}
                 width={1280}
                 height={1600}
+                loading="lazy"
                 className={
                   isTallScreenshot
                     ? "poster-screen-pan w-full h-auto absolute top-0 left-0"
@@ -389,7 +399,6 @@ export function Poster({
           )}
         </div>
 
-        {/* Minimalist monitor stand */}
         <div className="flex flex-col items-center" aria-hidden="true">
           <div className="w-16 sm:w-20 h-9 sm:h-11 border-x border-[#2D1B19] bg-[#FEF8F7]" />
           <div className="w-40 sm:w-48 h-2.5 rounded-full border border-[#2D1B19] bg-[#FEF8F7]" />
@@ -409,25 +418,41 @@ export function Poster({
         </div>
       </div>
 
-      {/* Project recruiter breakdown: Problem / What I built / Result */}
-      {summaryLines && (
-        <dl className="mt-5 max-w-[600px] text-[15px] leading-[1.45] text-[#2D1B19] space-y-1">
+      {demoVideoSrc && (
+        <button
+          type="button"
+          onClick={() => setPlayingClip((prev) => !prev)}
+          className="glass-label mt-4 rounded-full border border-[#2D1B19] px-4 py-1.5 text-[13px] font-semibold text-[#2D1B19] hover:bg-[#3300FF] hover:text-[#FEF8F7] transition-colors"
+        >
+          {playingClip ? "Show screenshot" : "Play 15s demo clip"}
+        </button>
+      )}
+
+      {writeUp && (
+        <dl className="mt-5 max-w-[600px] text-[15px] leading-[1.5] text-[#2D1B19] space-y-1.5 text-left">
           <div>
             <dt className="inline font-semibold">Problem: </dt>
-            <dd className="inline">{summaryLines.problem}</dd>
+            <dd className="inline">{writeUp.problem}</dd>
           </div>
           <div>
-            <dt className="inline font-semibold">Built: </dt>
-            <dd className="inline">{summaryLines.built}</dd>
+            <dt className="inline font-semibold">My part: </dt>
+            <dd className="inline">{writeUp.myPart}</dd>
+          </div>
+          <div>
+            <dt className="inline font-semibold">Key decision: </dt>
+            <dd className="inline">{writeUp.keyDecision}</dd>
+          </div>
+          <div>
+            <dt className="inline font-semibold">Challenge: </dt>
+            <dd className="inline">{writeUp.challenge}</dd>
           </div>
           <div>
             <dt className="inline font-semibold">Result: </dt>
-            <dd className="inline">{summaryLines.result}</dd>
+            <dd className="inline">{writeUp.result}</dd>
           </div>
         </dl>
       )}
 
-      {/* Stack + Live demo / Code buttons */}
       <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 text-[14px] text-[#2D1B19] max-w-[600px]">
         <span>{topStack}</span>
         {liveUrl && (

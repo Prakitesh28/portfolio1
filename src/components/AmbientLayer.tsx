@@ -49,10 +49,10 @@ export function AmbientLayer() {
         />
       </div>
 
-      {/* Drifting soft blurred color blobs (#3300FF, #FBEBFD) */}
+      {/* Drifting soft blurred color blobs (#3300FF, #FBEBFD) — desktop only for mobile speed */}
       <div
         aria-hidden="true"
-        className="fixed inset-0 -z-10 overflow-hidden pointer-events-none"
+        className="hidden md:block fixed inset-0 -z-10 overflow-hidden pointer-events-none"
       >
         <div
           className="blob-a absolute -top-28 -left-24 w-[420px] h-[420px] sm:w-[560px] sm:h-[560px] rounded-full blur-3xl opacity-[0.09]"
