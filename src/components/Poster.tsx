@@ -1,10 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { MagneticPill } from "@/components/MagneticPill";
 
 export interface PosterLabel {
   text: string;
+}
+
+export interface ProjectSummaryLines {
+  problem: string;
+  built: string;
+  result: string;
 }
 
 export interface PosterProps {
@@ -14,6 +21,7 @@ export interface PosterProps {
   description: string;
   pillUrl: string;
   pillLabel?: string;
+  liveUrl?: string | null;
   screenshotSrc?: string;
   screenshotAlt?: string;
   isPortrait?: boolean;
@@ -22,6 +30,8 @@ export interface PosterProps {
   labels: [PosterLabel, PosterLabel];
   stack: string[];
   githubUrl: string;
+  recruiterEmail?: string;
+  summaryLines?: ProjectSummaryLines;
 }
 
 function AsteriskIcon() {
@@ -68,10 +78,12 @@ function SearchIcon() {
 interface DraggableLabelProps {
   text: string;
   side: "left" | "right";
+  spread?: boolean;
 }
 
-function DraggableLabel({ text, side }: DraggableLabelProps) {
+function DraggableLabel({ text, side, spread = false }: DraggableLabelProps) {
   const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [dragging, setDragging] = useState(false);
   const dragState = useRef<{
     active: boolean;
     startX: number;
@@ -83,6 +95,7 @@ function DraggableLabel({ text, side }: DraggableLabelProps) {
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (typeof window !== "undefined" && window.innerWidth < 768) return;
     e.currentTarget.setPointerCapture(e.pointerId);
+    setDragging(true);
     dragState.current = {
       active: true,
       startX: e.clientX,
@@ -102,8 +115,10 @@ function DraggableLabel({ text, side }: DraggableLabelProps) {
 
   const handlePointerUp = () => {
     dragState.current.active = false;
+    setDragging(false);
   };
 
+  const spreadX = spread ? (side === "left" ? -14 : 14) : 0;
   const positionClass =
     side === "left"
       ? "md:absolute md:-left-8 md:bottom-14 poster-float-a"
@@ -116,9 +131,12 @@ function DraggableLabel({ text, side }: DraggableLabelProps) {
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
       style={{
-        transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
+        transform: `translate3d(${offset.x + spreadX}px, ${offset.y}px, 0)`,
+        transition: dragging
+          ? "none"
+          : "transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)",
       }}
-      className={`relative w-full max-w-[260px] md:w-[240px] rounded-[12px] border border-[#2D1B19] bg-[#FBEBFD] px-5 pt-4 pb-3.5 text-center text-[15px] leading-[1.3] font-medium text-[#2D1B19] select-none md:cursor-grab md:active:cursor-grabbing z-10 ${positionClass}`}
+      className={`glass-label relative w-full max-w-[260px] md:w-[240px] rounded-[12px] border border-[#2D1B19] px-5 pt-4 pb-3.5 text-center text-[15px] leading-[1.3] font-medium text-[#2D1B19] select-none md:cursor-grab md:active:cursor-grabbing z-10 ${positionClass}`}
     >
       <span className="absolute -top-3 left-1/2 -translate-x-1/2">
         <AsteriskIcon />
@@ -128,6 +146,12 @@ function DraggableLabel({ text, side }: DraggableLabelProps) {
   );
 }
 
+const PORTRAIT_STATES = [
+  "wave",
+  "skills",
+  "internships",
+] as const;
+
 export function Poster({
   id,
   as = "h2",
@@ -135,6 +159,7 @@ export function Poster({
   description,
   pillUrl,
   pillLabel,
+  liveUrl,
   screenshotSrc,
   screenshotAlt,
   isPortrait = false,
@@ -143,49 +168,156 @@ export function Poster({
   labels,
   stack,
   githubUrl,
+  recruiterEmail,
+  summaryLines,
 }: PosterProps) {
   const Heading = as;
+  const isHero = as === "h1";
   const topStack = stack.slice(0, 4).join(" · ");
+
+  const monitorRef = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(isHero);
+
+  // Interactive hero portrait state
+  const [portraitHover, setPortraitHover] = useState(false);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50 });
+  const [photoStateIdx, setPhotoStateIdx] = useState<number>(-1);
+
+  useEffect(() => {
+    if (isHero) return;
+    const el = monitorRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.16 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isHero]);
+
+  const handlePortraitMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    setTilt({
+      rx: (0.5 - py) * 10,
+      ry: (px - 0.5) * 10,
+      gx: px * 100,
+      gy: py * 100,
+    });
+  };
+
+  const resetPortraitTilt = () => {
+    setPortraitHover(false);
+    setTilt({ rx: 0, ry: 0, gx: 50, gy: 50 });
+  };
+
+  const cyclePhotoState = () => {
+    setPhotoStateIdx((prev) => (prev + 1) % PORTRAIT_STATES.length);
+  };
+
+  const activePhotoState =
+    photoStateIdx >= 0 ? PORTRAIT_STATES[photoStateIdx] : null;
 
   return (
     <section
       id={id}
-      className="w-full px-5 sm:px-8 pt-6 pb-14 sm:pt-8 sm:pb-16 flex flex-col items-center text-center"
+      className={`w-full px-5 sm:px-8 pt-6 pb-14 sm:pt-8 sm:pb-16 flex flex-col items-center text-center ${
+        isHero ? "hero-entrance" : ""
+      }`}
     >
-      <Heading className="font-display lowercase text-[clamp(3.75rem,14.5vw,11rem)] leading-[0.9] tracking-[-0.03em] text-[#2D1B19] max-w-full break-words">
+      <Heading className="font-display lowercase text-[clamp(3.5rem,14vw,10.5rem)] leading-[0.9] tracking-[-0.03em] text-[#2D1B19] max-w-full break-words">
         {name}
       </Heading>
 
       {statusTag && (
-        <span className="mt-3 inline-block rounded-full border border-[#2D1B19] bg-[#FBEBFD] px-3.5 py-1 text-xs font-medium text-[#2D1B19]">
+        <span className="glass-label mt-3 inline-block rounded-full border border-[#2D1B19] px-3.5 py-1 text-xs font-medium text-[#2D1B19]">
           {statusTag}
         </span>
       )}
 
-      <p className="mt-5 sm:mt-6 text-[18px] leading-[1.45] text-[#2D1B19] max-w-[600px]">
+      <p className="mt-4 sm:mt-5 text-[18px] leading-[1.45] text-[#2D1B19] max-w-[600px]">
         {description}
       </p>
 
-      <a
+      {/* Hero first-screen recruiter actions */}
+      {isHero && recruiterEmail && (
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 text-[14px] font-medium">
+          <span className="glass-label rounded-full border border-[#2D1B19] px-3.5 py-1.5 text-[#2D1B19]">
+            Seeking Software / AI-ML Internships
+          </span>
+          <MagneticPill
+            href="/cv.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="glass-surface rounded-full border border-[#2D1B19] px-4 py-1.5 text-[#2D1B19] hover:bg-[#FBEBFD]"
+          >
+            Resume (PDF)
+          </MagneticPill>
+          <MagneticPill
+            href={`mailto:${recruiterEmail}`}
+            className="glass-surface rounded-full border border-[#2D1B19] px-4 py-1.5 text-[#2D1B19] hover:bg-[#FBEBFD]"
+          >
+            {recruiterEmail}
+          </MagneticPill>
+        </div>
+      )}
+
+      {/* Pill bar with URL and search icon */}
+      <MagneticPill
         href={pillUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-6 w-full max-w-[540px] rounded-full border border-[#2D1B19] bg-[#FEF8F7] px-6 py-3 flex items-center justify-between gap-4 text-[16px] sm:text-[18px] text-[#2D1B19] transition-colors hover:bg-[#FBEBFD]"
+        className="glass-surface mt-5 w-full max-w-[540px] rounded-full border border-[#2D1B19] px-6 py-3 flex items-center justify-between gap-4 text-[16px] sm:text-[18px] text-[#2D1B19] hover:bg-[#FBEBFD]"
       >
         <span className="truncate">{pillLabel ?? pillUrl}</span>
         <SearchIcon />
-      </a>
+      </MagneticPill>
 
-      <div className="relative mt-7 sm:mt-8 w-full max-w-[680px]">
+      {/* Monitor + Stand + Overlapping Labels */}
+      <div className="relative mt-7 w-full max-w-[680px]">
         <div
-          tabIndex={0}
-          aria-label={`${name} preview`}
-          className="poster-monitor @container w-full aspect-[16/10] rounded-[14px] border border-[#2D1B19] bg-[#3300FF] overflow-hidden relative flex items-center justify-center"
+          ref={monitorRef}
+          data-visible={visible ? "true" : "false"}
+          tabIndex={isPortrait ? undefined : 0}
+          aria-label={isPortrait ? undefined : `${name} preview`}
+          className="monitor-reveal poster-monitor @container w-full aspect-[16/10] rounded-[14px] border border-[#2D1B19] bg-[#3300FF] overflow-hidden relative flex items-center justify-center"
         >
           {screenshotSrc ? (
             isPortrait ? (
               <div className="relative w-full h-full flex items-center justify-center p-4 sm:p-6">
-                <div className="relative h-full aspect-[4/5] rounded-[10px] border border-[#2D1B19] overflow-hidden bg-[#FEF8F7]">
+                <button
+                  type="button"
+                  onClick={cyclePhotoState}
+                  onPointerEnter={() => setPortraitHover(true)}
+                  onPointerMove={handlePortraitMove}
+                  onPointerLeave={resetPortraitTilt}
+                  aria-label="Interactive portrait of Prakitesh Bakshi. Click or press Enter to cycle greeting, skills, and internship status."
+                  style={{
+                    transform: `perspective(800px) rotateX(${tilt.rx.toFixed(
+                      2
+                    )}deg) rotateY(${tilt.ry.toFixed(2)}deg)`,
+                    transition: portraitHover
+                      ? "transform 0.1s ease-out"
+                      : "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
+                  }}
+                  className="relative h-full aspect-[4/5] rounded-[12px] border border-[#2D1B19] overflow-hidden bg-[#FEF8F7] cursor-pointer group focus-visible:outline-2 focus-visible:outline-[#FEF8F7]"
+                >
                   <Image
                     src={screenshotSrc}
                     alt={screenshotAlt ?? name}
@@ -194,7 +326,48 @@ export function Poster({
                     className="object-cover object-top"
                     priority
                   />
-                </div>
+
+                  {/* Moving light reflection overlay */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+                    style={{
+                      opacity: portraitHover ? 0.35 : 0,
+                      background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(255,255,255,0.85), transparent 55%)`,
+                    }}
+                  />
+
+                  {/* Interactive click/tap state overlay */}
+                  <span
+                    aria-live="polite"
+                    className="pointer-events-none absolute inset-x-2 bottom-2 flex justify-center"
+                  >
+                    {activePhotoState === "wave" && (
+                      <span className="glass-label rounded-full border border-[#2D1B19] px-3.5 py-1 text-xs font-semibold text-[#2D1B19]">
+                        👋 Hey! I&apos;m Prakitesh
+                      </span>
+                    )}
+                    {activePhotoState === "skills" && (
+                      <span className="flex flex-wrap justify-center gap-1">
+                        {["Next.js", "Python", "TensorFlow", "FastAPI"].map(
+                          (chip) => (
+                            <span
+                              key={chip}
+                              className="glass-label rounded-full border border-[#2D1B19] px-2 py-0.5 text-[11px] font-semibold text-[#2D1B19]"
+                            >
+                              {chip}
+                            </span>
+                          )
+                        )}
+                      </span>
+                    )}
+                    {activePhotoState === "internships" && (
+                      <span className="glass-label rounded-full border border-[#2D1B19] px-3.5 py-1 text-xs font-semibold text-[#2D1B19]">
+                        open to internships
+                      </span>
+                    )}
+                  </span>
+                </button>
               </div>
             ) : (
               <Image
@@ -216,29 +389,66 @@ export function Poster({
           )}
         </div>
 
+        {/* Minimalist monitor stand */}
         <div className="flex flex-col items-center" aria-hidden="true">
           <div className="w-16 sm:w-20 h-9 sm:h-11 border-x border-[#2D1B19] bg-[#FEF8F7]" />
           <div className="w-40 sm:w-48 h-2.5 rounded-full border border-[#2D1B19] bg-[#FEF8F7]" />
         </div>
 
         <div className="mt-5 md:mt-0 flex flex-col items-center gap-5 md:block">
-          <DraggableLabel text={labels[0].text} side="left" />
-          <DraggableLabel text={labels[1].text} side="right" />
+          <DraggableLabel
+            text={labels[0].text}
+            side="left"
+            spread={isPortrait && portraitHover}
+          />
+          <DraggableLabel
+            text={labels[1].text}
+            side="right"
+            spread={isPortrait && portraitHover}
+          />
         </div>
       </div>
 
-      <p className="mt-6 text-[15px] text-[#2D1B19] max-w-[600px]">
-        {topStack}{" "}
-        <span aria-hidden="true">·</span>{" "}
-        <a
+      {/* Project recruiter breakdown: Problem / What I built / Result */}
+      {summaryLines && (
+        <dl className="mt-5 max-w-[600px] text-[15px] leading-[1.45] text-[#2D1B19] space-y-1">
+          <div>
+            <dt className="inline font-semibold">Problem: </dt>
+            <dd className="inline">{summaryLines.problem}</dd>
+          </div>
+          <div>
+            <dt className="inline font-semibold">Built: </dt>
+            <dd className="inline">{summaryLines.built}</dd>
+          </div>
+          <div>
+            <dt className="inline font-semibold">Result: </dt>
+            <dd className="inline">{summaryLines.result}</dd>
+          </div>
+        </dl>
+      )}
+
+      {/* Stack + Live demo / Code buttons */}
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 text-[14px] text-[#2D1B19] max-w-[600px]">
+        <span>{topStack}</span>
+        {liveUrl && (
+          <MagneticPill
+            href={liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="glass-label rounded-full border border-[#2D1B19] px-3.5 py-1 text-[13px] font-semibold text-[#2D1B19] hover:bg-[#3300FF] hover:text-[#FEF8F7]"
+          >
+            Live demo
+          </MagneticPill>
+        )}
+        <MagneticPill
           href={githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="underline underline-offset-4 hover:text-[#3300FF]"
+          className="glass-surface rounded-full border border-[#2D1B19] px-3.5 py-1 text-[13px] font-semibold text-[#2D1B19] hover:bg-[#FBEBFD]"
         >
-          GitHub
-        </a>
-      </p>
+          Code
+        </MagneticPill>
+      </div>
     </section>
   );
 }

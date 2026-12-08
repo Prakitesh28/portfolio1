@@ -1,4 +1,6 @@
-import { Poster, type PosterLabel } from "@/components/Poster";
+import { AmbientLayer } from "@/components/AmbientLayer";
+import { ContactForm } from "@/components/ContactForm";
+import { Poster, type PosterLabel, type ProjectSummaryLines } from "@/components/Poster";
 import { TopBar } from "@/components/TopBar";
 import { getEditorial, getProfile } from "@/lib/data";
 
@@ -9,6 +11,7 @@ interface ProjectDisplayConfig {
   isTallScreenshot?: boolean;
   statusTag?: string;
   labels: [PosterLabel, PosterLabel];
+  summary: ProjectSummaryLines;
 }
 
 const PROJECT_CONFIG: Record<string, ProjectDisplayConfig> = {
@@ -21,6 +24,11 @@ const PROJECT_CONFIG: Record<string, ProjectDisplayConfig> = {
       { text: "EfficientNetB0 trained on 140K face images" },
       { text: "MTCNN face crop with FastAPI + React" },
     ],
+    summary: {
+      problem: "AI-manipulated face images are difficult to screen manually.",
+      built: "EfficientNetB0 + MTCNN classifier served via FastAPI and React.",
+      result: "Live web app on Vercel + Render and research poster (March 2026).",
+    },
   },
   "insta-growth-kit": {
     posterName: "insta growth kit",
@@ -28,6 +36,11 @@ const PROJECT_CONFIG: Record<string, ProjectDisplayConfig> = {
       { text: "Cloudflare Workers cron + KV deduplication" },
       { text: "Gemini Flash-Lite English, Hindi & Hinglish" },
     ],
+    summary: {
+      problem: "Creators lose Reel leads when comment questions go unanswered.",
+      built: "1-min Cloudflare Worker polling Meta Graph API with Gemini intent + KV locks.",
+      result: "Logs leads to Google Sheets with 29 unit tests in GitHub Actions.",
+    },
   },
   farmledger: {
     posterName: "farmledger",
@@ -35,6 +48,11 @@ const PROJECT_CONFIG: Record<string, ProjectDisplayConfig> = {
       { text: "Normalized SQLite schema with triggers" },
       { text: "Express REST API + interactive SQL sandbox" },
     ],
+    summary: {
+      problem: "Manual farm logs cause stockouts and untracked cost per acre.",
+      built: "Normalized SQLite ledger with triggers, Express API, and React UI.",
+      result: "Enforces inventory integrity with live weather and SQL sandbox.",
+    },
   },
   "netflix-movie-clustering": {
     posterName: "netflix clustering",
@@ -42,6 +60,11 @@ const PROJECT_CONFIG: Record<string, ProjectDisplayConfig> = {
       { text: "5,225 Netflix movies cleaned from 7,787" },
       { text: "K-Means vs. Hierarchical Clustering" },
     ],
+    summary: {
+      problem: "Large streaming catalogues need coherent grouping beyond manual tags.",
+      built: "Benchmarked heuristic rules, scaled K-Means, and Hierarchical clustering.",
+      result: "Grouped 5,225 cleaned Netflix movies and compared runtime and clusters.",
+    },
   },
   "mamaearth-genai-pipeline": {
     posterName: "mamaearth pipeline",
@@ -49,6 +72,11 @@ const PROJECT_CONFIG: Record<string, ProjectDisplayConfig> = {
       { text: "SQLite → Python pandas → Google GenAI" },
       { text: "Verified findings.json, zero invented stats" },
     ],
+    summary: {
+      problem: "Direct LLM querying on business tables risks invented numbers.",
+      built: "SQLite + pandas analysis feeding verified findings.json to Gemini.",
+      result: "Corrected revenue to INR 97,358 and passed 5/5 metric accuracy checks.",
+    },
   },
   apex: {
     posterName: "apex",
@@ -57,6 +85,11 @@ const PROJECT_CONFIG: Record<string, ProjectDisplayConfig> = {
       { text: "Next.js 16 + TypeScript + Supabase" },
       { text: "Athletic training & progress tracking" },
     ],
+    summary: {
+      problem: "Fitness trackers often feel utilitarian rather than motivating.",
+      built: "Next.js 16, React 19, TypeScript, Supabase, and Recharts platform.",
+      result: "In active development.",
+    },
   },
 };
 
@@ -85,9 +118,13 @@ function formatCertLine(cert: {
 export default function HomePage() {
   const profile = getProfile();
   const editorial = getEditorial();
+  const smtpConfigured = Boolean(
+    process.env.GMAIL_USER?.trim() && process.env.GMAIL_APP_PASSWORD?.trim()
+  );
 
   return (
-    <div className="min-h-screen bg-[#FEF8F7] text-[#2D1B19]">
+    <div className="relative min-h-screen text-[#2D1B19]">
+      <AmbientLayer />
       <TopBar />
 
       <main id="main-content">
@@ -100,6 +137,7 @@ export default function HomePage() {
           screenshotSrc="/portrait/me-2400.webp"
           screenshotAlt="Portrait of Prakitesh Bakshi"
           isPortrait
+          recruiterEmail={profile.contact.email}
           labels={[
             { text: "Full-stack web apps in Next.js and FastAPI" },
             { text: "Applied AI/ML in Python and TensorFlow" },
@@ -120,6 +158,7 @@ export default function HomePage() {
               name={cfg.posterName}
               description={project.deck}
               pillUrl={project.liveUrl ?? project.repoUrl}
+              liveUrl={project.liveUrl}
               screenshotSrc={cfg.screenshotSrc}
               screenshotAlt={cfg.screenshotAlt}
               isTallScreenshot={cfg.isTallScreenshot}
@@ -127,6 +166,7 @@ export default function HomePage() {
               labels={cfg.labels}
               stack={project.stack}
               githubUrl={project.repoUrl}
+              summaryLines={cfg.summary}
             />
           );
         })}
@@ -225,7 +265,13 @@ export default function HomePage() {
               contact
             </h2>
             <p className="mt-3 text-[15px]">Kolkata, West Bengal</p>
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-[18px]">
+
+            <ContactForm
+              emailAddress={profile.contact.email}
+              smtpConfigured={smtpConfigured}
+            />
+
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-[18px]">
               <a
                 href={`mailto:${profile.contact.email}`}
                 className="underline underline-offset-4 hover:text-[#3300FF]"
