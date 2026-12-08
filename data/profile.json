@@ -76,17 +76,17 @@
   "certifications": [
     {
       "title": "Introduction to AI",
-      "issuer": "LinkedIn Profile",
-      "year": null,
+      "issuer": "Google",
+      "year": "2026",
       "status": "completed",
-      "source": "Profile.pdf"
+      "source": "CV"
     },
     {
-      "title": "Insta Growth Kit",
-      "issuer": "LinkedIn Profile",
-      "year": null,
+      "title": "GirlScript Summer of Code 2026 (Participation)",
+      "issuer": "GirlScript Foundation",
+      "year": "2026",
       "status": "completed",
-      "source": "Profile.pdf"
+      "source": "Certificate"
     },
     {
       "title": "Tutedude Python Course",

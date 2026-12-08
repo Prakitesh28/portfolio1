@@ -1,29 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
-import { ThemeProvider } from "@/components/chrome/ThemeProvider";
-import { PrintResume } from "@/components/print/PrintResume";
-import { getEditorial, getProfile, getSiteUrl } from "@/lib/portfolio";
+import { getProfile, getSiteUrl } from "@/lib/portfolio";
 import "./globals.css";
 
-const anton = Anton({
+const instrumentSerif = localFont({
+  src: "./fonts/InstrumentSerif-Regular.woff2",
   weight: "400",
-  subsets: ["latin"],
+  style: "normal",
   variable: "--font-display",
   display: "swap",
 });
 
-const inter = Inter({
-  weight: ["400", "500", "600", "700"],
-  subsets: ["latin"],
+const figtree = localFont({
+  src: "./fonts/Figtree-Variable.woff2",
+  weight: "300 900",
+  style: "normal",
   variable: "--font-sans",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  weight: ["400", "500", "700"],
-  subsets: ["latin"],
-  variable: "--font-mono",
   display: "swap",
 });
 
@@ -33,19 +26,17 @@ const profile = getProfile();
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#C8161D" },
-    { media: "(prefers-color-scheme: dark)", color: "#1B3A9E" },
-  ],
+  themeColor: "#FEF8F7",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${profile.name} — The Cover Story | Full-Stack & Applied AI/ML Builder`,
+    default: `${profile.name} — Full-Stack & Applied AI/ML`,
     template: `%s | ${profile.name}`,
   },
-  description: profile.about.summary,
+  description:
+    "Computer science student at IEM Kolkata building web apps and AI/ML projects. Looking for software or AI/ML internships.",
   keywords: [
     "Prakitesh Bakshi",
     "Portfolio",
@@ -65,28 +56,18 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    siteName: `${profile.name} — Issue 01`,
-    title: `${profile.name} — The Cover Story`,
-    description: profile.headline,
+    siteName: profile.name,
+    title: `${profile.name} — Full-Stack & Applied AI/ML`,
+    description:
+      "Computer science student at IEM Kolkata building web apps and AI/ML projects.",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name} — The Cover Story`,
-    description: profile.headline,
+    title: `${profile.name} — Full-Stack & Applied AI/ML`,
+    description:
+      "Computer science student at IEM Kolkata building web apps and AI/ML projects.",
   },
 };
-
-const KIT_INIT_SCRIPT = `(() => {
-  try {
-    var saved = localStorage.getItem('pb-kit');
-    var kit = (saved === 'home' || saved === 'away')
-      ? saved
-      : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'away' : 'home');
-    document.documentElement.dataset.kit = kit;
-  } catch (e) {
-    document.documentElement.dataset.kit = 'home';
-  }
-})();`;
 
 export default function RootLayout({
   children,
@@ -94,7 +75,6 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   const currentProfile = getProfile();
-  const currentEditorial = getEditorial();
   const currentSiteUrl = getSiteUrl();
 
   const personJsonLd = {
@@ -127,41 +107,22 @@ export default function RootLayout({
     ],
   };
 
-  const fontClassNames = [
-    anton.variable,
-    inter.variable,
-    jetbrainsMono.variable,
-  ].join(" ");
-
   return (
     <html
       lang="en"
-      data-type="software"
-      data-site-kind="software"
-      data-radius="sharp"
-      suppressHydrationWarning
-      className={fontClassNames}
+      className={`${instrumentSerif.variable} ${figtree.variable}`}
     >
       <head>
-        <meta name="page-type" content="software" />
-        <meta name="site-kind" content="software" />
-        <script dangerouslySetInnerHTML={{ __html: KIT_INIT_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body className="bg-[var(--paper)] text-[var(--ink)] font-sans antialiased selection:bg-[#F2C300] selection:text-[#0B0B0F]">
-        <a href="#main-content" className="skip-link print:hidden">
+      <body className="min-h-screen bg-[#FEF8F7] text-[#2D1B19] font-sans antialiased selection:bg-[#FBEBFD] selection:text-[#2D1B19]">
+        <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        <ThemeProvider>
-          <div className="print:hidden relative min-h-screen">
-            {children}
-            <div aria-hidden="true" className="pb-grain-overlay hidden md:block" />
-          </div>
-          <PrintResume profile={currentProfile} editorial={currentEditorial} />
-        </ThemeProvider>
+        {children}
       </body>
     </html>
   );
