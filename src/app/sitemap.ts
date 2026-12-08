@@ -1,12 +1,10 @@
 import type { MetadataRoute } from "next";
-import { getSiteUrl } from "@/lib/portfolio";
+import { getSiteUrl } from "@/lib/data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = getSiteUrl();
-
   return [
     {
-      url: siteUrl,
+      url: getSiteUrl(),
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 1,

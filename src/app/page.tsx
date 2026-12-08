@@ -1,6 +1,6 @@
 import { Poster, type PosterLabel } from "@/components/Poster";
 import { TopBar } from "@/components/TopBar";
-import { getEditorial, getProfile } from "@/lib/portfolio";
+import { getEditorial, getProfile } from "@/lib/data";
 
 interface ProjectDisplayConfig {
   posterName: string;
@@ -60,6 +60,28 @@ const PROJECT_CONFIG: Record<string, ProjectDisplayConfig> = {
   },
 };
 
+function formatCertLine(cert: {
+  title: string;
+  issuer: string | null;
+  year: string | null;
+  status: string;
+}) {
+  const isVirtualSim =
+    cert.title.toLowerCase().includes("job simulation") ||
+    (cert.issuer?.toLowerCase().includes("deloitte") ?? false) ||
+    (cert.issuer?.toLowerCase().includes("jpmorgan") ?? false);
+
+  const safeIssuer =
+    cert.issuer && cert.issuer !== "LinkedIn Profile" ? cert.issuer : null;
+
+  return {
+    title: isVirtualSim ? `${cert.title} (virtual job simulation)` : cert.title,
+    issuer: safeIssuer,
+    year: cert.year,
+    awaited: cert.status === "awaited",
+  };
+}
+
 export default function HomePage() {
   const profile = getProfile();
   const editorial = getEditorial();
@@ -75,7 +97,7 @@ export default function HomePage() {
           name="prakitesh bakshi"
           description="Computer science student at IEM Kolkata building web apps and AI/ML projects. Looking for software or AI/ML internships."
           pillUrl={profile.contact.githubUrl}
-          screenshotSrc="/portrait/me-1080.webp"
+          screenshotSrc="/portrait/me-2400.webp"
           screenshotAlt="Portrait of Prakitesh Bakshi"
           isPortrait
           labels={[
@@ -109,54 +131,50 @@ export default function HomePage() {
           );
         })}
 
-        {/* Compact post-project sections */}
-        <div className="mx-auto max-w-[600px] px-5 sm:px-6 pb-24 space-y-14 text-center">
-          {/* About: 3 sentences */}
-          <section id="about" className="pt-10 border-t border-[#2D1B19]">
+        <div className="mx-auto max-w-[600px] px-5 sm:px-6 pb-16 space-y-10 text-center">
+          <section id="about" className="pt-8 border-t border-[#2D1B19]">
             <h2 className="font-display lowercase text-4xl sm:text-5xl leading-[0.95] tracking-[-0.02em]">
               about
             </h2>
             <p className="mt-4 text-[18px] leading-[1.5]">
               I am a B.Tech Computer Science and Business Systems undergraduate at
-              IEM Kolkata (2024–2028) combining software engineering with applied
-              AI/ML. I build full-stack web apps with React, Next.js, FastAPI,
-              Node.js, and SQL/Supabase alongside computer-vision and LLM
-              pipelines in Python and TensorFlow. I am currently looking for
-              software engineering or AI/ML internships.
+              IEM Kolkata (2024–2028) based in Kolkata, West Bengal. I build
+              full-stack web apps with React, Next.js, FastAPI, Node.js, and
+              SQL/Supabase alongside computer-vision and LLM pipelines in Python
+              and TensorFlow. I am currently looking for software engineering or
+              AI/ML internships.
             </p>
           </section>
 
-          {/* Experience */}
-          <section id="experience" className="pt-10 border-t border-[#2D1B19]">
+          <section id="experience" className="pt-8 border-t border-[#2D1B19]">
             <h2 className="font-display lowercase text-4xl sm:text-5xl leading-[0.95] tracking-[-0.02em]">
               experience
             </h2>
-            <ul className="mt-5 space-y-5 text-[18px] leading-[1.45]">
+            <ul className="mt-4 space-y-4 text-[18px] leading-[1.45]">
               <li>
                 <div className="font-semibold">
                   GirlScript Summer of Code (GSSoC) — Open-Source Contributor &amp; Mentee
                 </div>
-                <div className="text-[15px] mt-1">
+                <div className="text-[15px] mt-0.5">
                   2026 · Contributed to AlgoMate (Next.js, Supabase, Tailwind CSS)
                 </div>
               </li>
               <li>
                 <div className="font-semibold">
-                  JPMorgan Chase (Forage) — Software Engineering Virtual Experience (virtual)
+                  JPMorgan Chase (Forage) — Software Engineering Virtual Experience (virtual job simulation)
                 </div>
-                <div className="text-[15px] mt-1">
+                <div className="text-[15px] mt-0.5">
                   May 2026 · Environment setup, repository integration, and testing tasks
                 </div>
               </li>
             </ul>
           </section>
 
-          {/* Education */}
-          <section id="education" className="pt-10 border-t border-[#2D1B19]">
+          <section id="education" className="pt-8 border-t border-[#2D1B19]">
             <h2 className="font-display lowercase text-4xl sm:text-5xl leading-[0.95] tracking-[-0.02em]">
               education
             </h2>
-            <ul className="mt-5 space-y-4 text-[18px] leading-[1.45]">
+            <ul className="mt-4 space-y-3 text-[18px] leading-[1.45]">
               {profile.education.map((edu) => (
                 <li key={edu.institution}>
                   <div className="font-semibold">{edu.institution}</div>
@@ -169,12 +187,11 @@ export default function HomePage() {
             </ul>
           </section>
 
-          {/* Skills: four short comma-separated lines */}
-          <section id="skills" className="pt-10 border-t border-[#2D1B19]">
+          <section id="skills" className="pt-8 border-t border-[#2D1B19]">
             <h2 className="font-display lowercase text-4xl sm:text-5xl leading-[0.95] tracking-[-0.02em]">
               skills
             </h2>
-            <div className="mt-5 space-y-2 text-[17px] leading-[1.5]">
+            <div className="mt-4 space-y-1.5 text-[17px] leading-[1.5]">
               <p>Python, JavaScript, TypeScript, C, Java, SQL</p>
               <p>TensorFlow, EfficientNetB0, OpenCV, Scikit-learn, Pandas, Gemini SDK</p>
               <p>React, Next.js, Vite, Tailwind CSS, FastAPI, Node.js, Express</p>
@@ -182,29 +199,33 @@ export default function HomePage() {
             </div>
           </section>
 
-          {/* Certificates */}
-          <section id="certificates" className="pt-10 border-t border-[#2D1B19]">
+          <section id="certificates" className="pt-8 border-t border-[#2D1B19]">
             <h2 className="font-display lowercase text-4xl sm:text-5xl leading-[0.95] tracking-[-0.02em]">
               certificates
             </h2>
-            <ul className="mt-5 space-y-3 text-[17px] leading-[1.45]">
-              {profile.certifications.map((cert) => (
-                <li key={cert.title}>
-                  <span className="font-medium">{cert.title}</span>
-                  {cert.issuer ? ` — ${cert.issuer}` : ""}
-                  {cert.year ? ` (${cert.year})` : ""}
-                  {cert.status === "awaited" ? " — certificate awaited" : ""}
-                </li>
-              ))}
+            <ul className="mt-4 space-y-2.5 text-[17px] leading-[1.45]">
+              {profile.certifications
+                .filter((c) => c.title.toLowerCase() !== "insta growth kit")
+                .map((cert) => {
+                  const item = formatCertLine(cert);
+                  return (
+                    <li key={cert.title}>
+                      <span className="font-medium">{item.title}</span>
+                      {item.issuer ? ` — ${item.issuer}` : ""}
+                      {item.year ? ` (${item.year})` : ""}
+                      {item.awaited ? " — certificate awaited" : ""}
+                    </li>
+                  );
+                })}
             </ul>
           </section>
 
-          {/* Contact */}
-          <section id="contact" className="pt-10 border-t border-[#2D1B19]">
+          <section id="contact" className="pt-8 border-t border-[#2D1B19]">
             <h2 className="font-display lowercase text-4xl sm:text-5xl leading-[0.95] tracking-[-0.02em]">
               contact
             </h2>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[18px]">
+            <p className="mt-3 text-[15px]">Kolkata, West Bengal</p>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-[18px]">
               <a
                 href={`mailto:${profile.contact.email}`}
                 className="underline underline-offset-4 hover:text-[#3300FF]"

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
-import { getProfile, getSiteUrl } from "@/lib/portfolio";
+import { getProfile, getSiteUrl } from "@/lib/data";
 import "./globals.css";
 
 const instrumentSerif = localFont({
@@ -41,6 +41,7 @@ export const metadata: Metadata = {
     "Prakitesh Bakshi",
     "Portfolio",
     "IEM Kolkata",
+    "Kolkata, West Bengal",
     "Full-Stack Developer",
     "Applied AI/ML",
     "Next.js",

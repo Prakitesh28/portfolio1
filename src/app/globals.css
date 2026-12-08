@@ -3,11 +3,6 @@
 @theme inline {
   --font-display: var(--font-display), Georgia, serif;
   --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
-
-  --color-bg: #FEF8F7;
-  --color-ink: #2D1B19;
-  --color-screen: #3300FF;
-  --color-label: #FBEBFD;
 }
 
 :root {
@@ -71,15 +66,14 @@ button:focus-visible,
   }
 }
 
-.poster-label-float-a {
+.poster-float-a {
   animation: poster-float 4.5s ease-in-out infinite;
 }
 
-.poster-label-float-b {
+.poster-float-b {
   animation: poster-float 5.2s ease-in-out 1.1s infinite;
 }
 
-/* Tall screenshot vertical pan on monitor hover or focus */
 .poster-screen-pan {
   transition: transform 6s ease-in-out;
   transform: translateY(0%);
@@ -95,8 +89,8 @@ button:focus-visible,
     scroll-behavior: auto;
   }
 
-  .poster-label-float-a,
-  .poster-label-float-b {
+  .poster-float-a,
+  .poster-float-b {
     animation: none;
   }
 

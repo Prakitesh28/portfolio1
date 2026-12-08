@@ -106,8 +106,8 @@ function DraggableLabel({ text, side }: DraggableLabelProps) {
 
   const positionClass =
     side === "left"
-      ? "md:absolute md:-left-8 md:bottom-16 poster-label-float-a"
-      : "md:absolute md:-right-8 md:top-1/3 poster-label-float-b";
+      ? "md:absolute md:-left-8 md:bottom-14 poster-float-a"
+      : "md:absolute md:-right-8 md:top-1/3 poster-float-b";
 
   return (
     <div
@@ -150,37 +150,33 @@ export function Poster({
   return (
     <section
       id={id}
-      className="w-full px-5 sm:px-8 pt-10 pb-20 sm:pt-14 sm:pb-28 flex flex-col items-center text-center"
+      className="w-full px-5 sm:px-8 pt-6 pb-14 sm:pt-8 sm:pb-16 flex flex-col items-center text-center"
     >
-      {/* 1. Giant name */}
       <Heading className="font-display lowercase text-[clamp(3.75rem,14.5vw,11rem)] leading-[0.9] tracking-[-0.03em] text-[#2D1B19] max-w-full break-words">
         {name}
       </Heading>
 
       {statusTag && (
-        <span className="mt-4 inline-block rounded-full border border-[#2D1B19] bg-[#FBEBFD] px-3.5 py-1 text-xs font-medium text-[#2D1B19]">
+        <span className="mt-3 inline-block rounded-full border border-[#2D1B19] bg-[#FBEBFD] px-3.5 py-1 text-xs font-medium text-[#2D1B19]">
           {statusTag}
         </span>
       )}
 
-      {/* 2. Description, 2 to 3 lines, plain words */}
-      <p className="mt-6 sm:mt-8 text-[18px] leading-[1.45] text-[#2D1B19] max-w-[600px]">
+      <p className="mt-5 sm:mt-6 text-[18px] leading-[1.45] text-[#2D1B19] max-w-[600px]">
         {description}
       </p>
 
-      {/* 3. Pill bar with URL and search icon (whole pill is a link) */}
       <a
         href={pillUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-7 sm:mt-8 w-full max-w-[540px] rounded-full border border-[#2D1B19] bg-[#FEF8F7] px-6 py-3 flex items-center justify-between gap-4 text-[16px] sm:text-[18px] text-[#2D1B19] transition-colors hover:bg-[#FBEBFD]"
+        className="mt-6 w-full max-w-[540px] rounded-full border border-[#2D1B19] bg-[#FEF8F7] px-6 py-3 flex items-center justify-between gap-4 text-[16px] sm:text-[18px] text-[#2D1B19] transition-colors hover:bg-[#FBEBFD]"
       >
         <span className="truncate">{pillLabel ?? pillUrl}</span>
         <SearchIcon />
       </a>
 
-      {/* 4 & 5. Monitor with stand + two overlapping pink labels */}
-      <div className="relative mt-8 sm:mt-10 w-full max-w-[680px]">
+      <div className="relative mt-7 sm:mt-8 w-full max-w-[680px]">
         <div
           tabIndex={0}
           aria-label={`${name} preview`}
@@ -220,21 +216,18 @@ export function Poster({
           )}
         </div>
 
-        {/* Minimalist monitor stand */}
         <div className="flex flex-col items-center" aria-hidden="true">
-          <div className="w-16 sm:w-20 h-10 sm:h-12 border-x border-[#2D1B19] bg-[#FEF8F7]" />
+          <div className="w-16 sm:w-20 h-9 sm:h-11 border-x border-[#2D1B19] bg-[#FEF8F7]" />
           <div className="w-40 sm:w-48 h-2.5 rounded-full border border-[#2D1B19] bg-[#FEF8F7]" />
         </div>
 
-        {/* Two pink labels with dark asterisk */}
-        <div className="mt-6 md:mt-0 flex flex-col items-center gap-5 md:block">
+        <div className="mt-5 md:mt-0 flex flex-col items-center gap-5 md:block">
           <DraggableLabel text={labels[0].text} side="left" />
           <DraggableLabel text={labels[1].text} side="right" />
         </div>
       </div>
 
-      {/* 6. Small line: top 4 stack items, GitHub link */}
-      <p className="mt-8 text-[15px] text-[#2D1B19] max-w-[600px]">
+      <p className="mt-6 text-[15px] text-[#2D1B19] max-w-[600px]">
         {topStack}{" "}
         <span aria-hidden="true">·</span>{" "}
         <a

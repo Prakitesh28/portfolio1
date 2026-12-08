@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { getProjectBySlug } from "@/lib/portfolio";
+import { getProjectBySlug } from "@/lib/data";
 
 interface ProjectRedirectPageProps {
   params: Promise<{ slug: string }>;
@@ -10,6 +10,5 @@ export default async function ProjectRedirectPage({
 }: ProjectRedirectPageProps) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
-  const targetId = project ? project.slug : slug;
-  redirect(`/#${targetId}`);
+  redirect(`/#${project ? project.slug : slug}`);
 }

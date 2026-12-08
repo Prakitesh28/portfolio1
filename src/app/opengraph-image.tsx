@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { getProfile } from "@/lib/portfolio";
+import { getProfile } from "@/lib/data";
 
 export const alt = "Prakitesh Bakshi — Full-Stack & Applied AI/ML";
 export const size = {
